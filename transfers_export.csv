@@ -1,6 +1,4 @@
 timestamp_utc,direction,token,amount,rate_usd,rate_source,usd,size_band,counterparty,tx_hash,log_index,class_coarse,class_fine
-2026-11-22T20:50:32,OUT,MOCA,1845.450870,0.00591642,day-market,10.9185,other size,0x12f855a7b4c7e5ec452df02a563482d895eaa0a2,0x2d87a07a0fe035145275de6ee082d498681f2d504d7aa1814534ee53405e51f1,105,nonstandard,nonstandard (large)
-2026-11-22T20:54:22,OUT,MOCA,1845.450870,0.00591642,day-market,10.9185,other size,0x96096c866606235618e71faad3f2c3ef81cfa412,0x35e092726df87b83b31ce8878a88589f2cc592d50f5aa704fb6d4950054dd918,24,nonstandard,nonstandard (large)
 2026-11-22T21:11:52,OUT,MOCA,1845.137994,0.00591642,day-market,10.9166,other size,0xa34bd501386efaccda7fe96a536d82ab8593a379,0x4dd4f9378b2bec5e671519cf7cf8152c80bed7fe5842e86cac357c64920c6614,63,nonstandard,nonstandard (large)
 2026-11-22T21:19:23,OUT,MOCA,1841.804892,0.00591642,day-market,10.8969,other size,0xec45929adc7f74f1ba756c1bdba4b6637e4d060a,0x2c375d46917cf6d6f2ffaac1d17ca7424bced83e0e889b1398ab3e60f0c3d2a9,61,nonstandard,nonstandard (large)
 2026-11-22T21:19:23,OUT,MOCA,1841.804892,0.00591642,day-market,10.8969,other size,0xacd7d247f5950b6fe5d779f61ad27d5264da0fc9,0x48290699894a81ef77a7837b074a6d39798f11aef16b9d8e7c077f78d326392c,66,nonstandard,nonstandard (large)
@@ -6058,3 +6056,5 @@ timestamp_utc,direction,token,amount,rate_usd,rate_source,usd,size_band,counterp
 2026-11-29T20:22:18,OUT,MOCA,362.244284,0.00546234,day-market (open),1.9787,≈ $2,0xb952aa3cc98e110f5e9ba7b156538677234b0561,0x49c1b08be7914799aa4a2794f6d86933195b3f025ac33a41d4b305fd8eefec91,15,growth,$2 amount (purpose unverified)
 2026-11-29T20:23:18,OUT,MOCA,905.610711,0.00546234,day-market (open),4.9468,≈ $5,0x340914271aceafabb0fae3e67cd162251e41df17,0xa97dfe198c96e4ac9e27eb9bf7cd89586afa80613e14e21731bcad93cf217e2f,20,growth,$5 amount (first-Mind grant or referral unverified)
 2026-11-29T20:29:18,OUT,MOCA,362.394232,0.00546234,day-market (open),1.9795,≈ $2,0x55be1887bc18a7089a72143ce4a989128fdbf943,0x424c75cab9549a562d3dcf76a0035418bc0caef5b2f1a4deb9c5032bedfc4ff2,74,growth,$2 amount (purpose unverified)
+2026-11-29T20:58:28,OUT,MOCA,905.992878,0.00546234,day-market (open),4.9488,≈ $5,0x23a5e4594ebf90fb6ed187cf7fb3aaa7e0c4d738,0x14bccfbfb6487ba7de9b8d2bdd5ff187caef3482b3f4394067e48164a1ad2898,32,growth,$5 amount (first-Mind grant or referral unverified)
+2026-11-29T21:07:18,OUT,MOCA,365.240744,0.00546234,day-market (open),1.9951,≈ $2,0xfe9e7a02800c6ec0d23bd3a8d9ded8ec0e0e730b,0x0a0e1b15532964eda1c3fb181ef88c9fd9d791b3647bb19c681ffc30cd70ebae,15,growth,$2 amount (purpose unverified)
