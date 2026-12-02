@@ -231,8 +231,8 @@
 }
 },
 "last_accepted_rate": {
-"MOCA": 0.005591,
-"MENTE": 0.01683
+"MOCA": 0.005594,
+"MENTE": 0.01682
 },
 "recon": {
 "MOCA": -16161.7,
@@ -1005,13 +1005,13 @@
 }
 },
 "xcheck": {
-"transfers": 65177611,
-"transfers_in": 65177744,
-"cognition_in": 65177785,
-"coupon_out": 65179165,
-"coupon_in": 65179165,
-"sink_to": 65179090,
-"sink_from": 65179121,
+"transfers": 65195551,
+"transfers_in": 65195678,
+"cognition_in": 65195763,
+"coupon_out": 65197139,
+"coupon_in": 65197139,
+"sink_to": 65197067,
+"sink_from": 65197098,
 "sink_xc_to": 52239699,
 "sink_xc_from": 52239701
 },
@@ -3686,8 +3686,8 @@
 "market_open": {
 "MENTE": {
 "d": "2026-12-02",
-"close": 0.01683659,
-"fetched": "2026-12-02T15:08:59Z"
+"close": 0.01679448,
+"fetched": "2026-12-02T16:38:46Z"
 },
 "MOCA": {
 "d": "2026-12-02",
