@@ -231,7 +231,7 @@
 }
 },
 "last_accepted_rate": {
-"MOCA": 0.005585,
+"MOCA": 0.005603,
 "MENTE": 0.01679
 },
 "recon": {
@@ -1005,13 +1005,13 @@
 }
 },
 "xcheck": {
-"transfers": 65294625,
-"transfers_in": 65294777,
-"cognition_in": 65294869,
-"coupon_out": 65296359,
-"coupon_in": 65296359,
-"sink_to": 65296245,
-"sink_from": 65296292,
+"transfers": 65303548,
+"transfers_in": 65303691,
+"cognition_in": 65303739,
+"coupon_out": 65305256,
+"coupon_in": 65305256,
+"sink_to": 65305171,
+"sink_from": 65305206,
 "sink_xc_to": 52239699,
 "sink_xc_from": 52239701
 },
