@@ -232,7 +232,7 @@
 }
 },
 "last_accepted_rate": {
-"MOCA": 0.005574,
+"MOCA": 0.005559,
 "MENTE": 0.01676
 },
 "recon": {
@@ -1010,19 +1010,40 @@
 }
 },
 "xcheck": {
-"transfers": 65339610,
-"transfers_in": 65339752,
-"cognition_in": 65339922,
-"coupon_out": 65341398,
-"coupon_in": 65341398,
-"sink_to": 65341298,
-"sink_from": 65341341,
+"transfers": 65348604,
+"transfers_in": 65348737,
+"cognition_in": 65348778,
+"coupon_out": 65350152,
+"coupon_in": 65350152,
+"sink_to": 65350074,
+"sink_from": 65350108,
 "sink_xc_to": 52239699,
 "sink_xc_from": 52239701
 },
 "sink": {
 "rows": {
 "to": [
+{
+"ts": "2026-12-03T01:00:38",
+"val": 49382.0,
+"col": true,
+"blk": 65346313,
+"k": "0x92b61e52b8a124cef52cbd5a683524f48da7f881a6a9b152c922c957b90a677d:30"
+},
+{
+"ts": "2026-12-03T01:00:27",
+"val": 2927.6,
+"col": true,
+"blk": 65346260,
+"k": "0x5ca8a79f56e54c6a58a679a69a2e31d0a3e882a5293a81591d095879b790bed3:43"
+},
+{
+"ts": "2026-12-03T01:00:18",
+"val": 107.2,
+"col": true,
+"blk": 65346212,
+"k": "0xcebf144d0e93494ec505c4f4e717eab2acb357761d98656a16a5322f7117dd96:114"
+},
 {
 "ts": "2026-12-02T01:00:34",
 "val": 38874.8,
