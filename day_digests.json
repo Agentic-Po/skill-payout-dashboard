@@ -884,5 +884,9 @@
  "2026-11-30": {
   "first_written_iso": "2026-12-02T00:09:16Z",
   "sha": "dfba63140931af4b50f95628b6f4f86951a78ccc144f46acab7d2cb8befa87db"
+ },
+ "2026-12-01": {
+  "first_written_iso": "2026-12-03T00:39:53Z",
+  "sha": "8c7d046732cb784f9b5dc597a4908caa951fe97bbb4467e5751abf9c55ef5c05"
  }
 }
