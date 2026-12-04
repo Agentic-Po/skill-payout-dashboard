@@ -2762,8 +2762,13 @@ if not OFFLINE and data_complete and _TREASURY_OUT_PROOF:
     _prior_network_deadline = _NETWORK_DEADLINE
     _flow_deadline = time.monotonic() + 25
     _NETWORK_DEADLINE = min(_prior_network_deadline or _flow_deadline, _flow_deadline)
+    def snapshot_rpc(method, params):
+        # Request strict JSON-RPC envelope checking; observe validates the
+        # per-method block header, chain identifier or fixed-width balance.
+        return rpc(method, params, tries=1, validate_result=lambda call, value: value is not None)
+
     try:
-        data["facts"]["token_flow_snapshot"] = token_flow_snapshot.observe(*_TREASURY_OUT_PROOF, full, rpc)
+        data["facts"]["token_flow_snapshot"] = token_flow_snapshot.observe(*_TREASURY_OUT_PROOF, full, snapshot_rpc)
     except Exception as exc:
         print("Block-pinned token flow observation unavailable:", type(exc).__name__)
     finally:
