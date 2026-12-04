@@ -11,17 +11,17 @@
   "rows_closed": 0,
   "bytes": 3236,
   "coverage": {
-   "from": "2026-12-04T22:54:05.826Z",
-   "to": "2026-12-04T22:54:05.901Z"
+   "from": "2026-12-04T23:08:48.935Z",
+   "to": "2026-12-04T23:08:49.088Z"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
-  "max_row_ts": "2026-12-04T22:54:05.901Z",
+  "generated_iso": "2026-12-04T23:14:35Z",
+  "max_row_ts": "2026-12-04T23:08:49.088Z",
   "expected_cadence_minutes": 30,
   "update_cadence": "existing refresh (Worker :07/:37; hourly backup :22)",
   "provenance": "existing Blockscout/DexScreener acquisition attempts and legacy selection; original receipt clocks",
   "not_included": "no bank-derived price, balance, wallet identities, provider bodies, private labels or trade-time inference",
   "live": false,
-  "source_generated_iso": "2026-12-04T22:54:05.902Z"
+  "source_generated_iso": "2026-12-04T23:08:49.089Z"
  },
  {
   "name": "transfers",
@@ -31,15 +31,15 @@
   "public": true,
   "kind": "ledger",
   "row_schema": "timestamp, transaction_hash, log_index, block_number, from.hash, to.hash, token.address_hash, total.value, total.decimals",
-  "rows": 403252,
+  "rows": 403260,
   "rows_closed": 401067,
-  "bytes": 172375635,
+  "bytes": 172378999,
   "coverage": {
    "from": "2026-04-24T22:13:15",
-   "to": "2026-12-04T22:51:06"
+   "to": "2026-12-04T23:07:24"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
-  "max_row_ts": "2026-12-04T22:51:06",
+  "generated_iso": "2026-12-04T23:14:35Z",
+  "max_row_ts": "2026-12-04T23:07:24",
   "expected_cadence_minutes": 15,
   "update_cadence": "every refresh (~4x/hour)",
   "provenance": "Blockscout v2 token-transfers (filter=from) \u2192 eth_getLogs fallback \u2192 24h cross-check",
@@ -61,7 +61,7 @@
    "from": "2026-04-24T20:07:19",
    "to": "2026-11-20T09:28:32"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
+  "generated_iso": "2026-12-04T23:14:35Z",
   "max_row_ts": "2026-11-20T09:28:32",
   "expected_cadence_minutes": 15,
   "update_cadence": "every refresh (~4x/hour)",
@@ -77,15 +77,15 @@
   "public": true,
   "kind": "ledger",
   "row_schema": "ts, val (MENTE token amount, float), from, tx, log_index, transaction_hash",
-  "rows": 392854,
+  "rows": 392914,
   "rows_closed": 385159,
-  "bytes": 109276051,
+  "bytes": 109292219,
   "coverage": {
    "from": "2026-04-12T19:58:25",
-   "to": "2026-12-04T22:51:56"
+   "to": "2026-12-04T23:08:44"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
-  "max_row_ts": "2026-12-04T22:51:56",
+  "generated_iso": "2026-12-04T23:14:35Z",
+  "max_row_ts": "2026-12-04T23:08:44",
   "expected_cadence_minutes": 15,
   "update_cadence": "every refresh (~4x/hour)",
   "provenance": "Blockscout v2 token-transfers into the Cognition Credits collector \u2192 eth_getLogs fallback \u2192 24h cross-check",
@@ -107,7 +107,7 @@
    "from": "2026-07-08T03:19:47",
    "to": "2026-12-03T02:27:26"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
+  "generated_iso": "2026-12-04T23:14:35Z",
   "max_row_ts": "2026-12-03T02:27:26",
   "expected_cadence_minutes": 15,
   "update_cadence": "every refresh (~4x/hour)",
@@ -130,7 +130,7 @@
    "from": "2026-07-07T03:47:43",
    "to": "2026-10-28T02:44:31"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
+  "generated_iso": "2026-12-04T23:14:35Z",
   "max_row_ts": "2026-10-28T02:44:31",
   "expected_cadence_minutes": 15,
   "update_cadence": "every refresh (~4x/hour)",
@@ -153,14 +153,14 @@
    "from": "2026-07-08",
    "to": "2026-12-03T02:27:26"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
+  "generated_iso": "2026-12-04T23:14:35Z",
   "max_row_ts": "2026-12-03T02:27:26",
   "expected_cadence_minutes": 15,
   "update_cadence": "every refresh (~4x/hour)",
   "provenance": "refresh.py \u2014 exactly what coupon.html embeds, from coupon_out/ + coupon_in/ priced at the day-pinned MOCA rate",
   "not_included": "aggregates and the top-10 claimant totals only \u2014 no per-claim rows and no claimant list beyond the top 10",
   "live": true,
-  "source_generated_iso": "2026-12-04T22:59:11Z"
+  "source_generated_iso": "2026-12-04T23:14:35Z"
  },
  {
   "name": "transfers_export",
@@ -170,15 +170,15 @@
   "public": true,
   "kind": "derived",
   "row_schema": "timestamp_utc, direction, token, amount, rate_usd, rate_source, usd, size_band, counterparty, tx_hash, log_index, class_coarse, class_fine",
-  "rows": 3354,
-  "rows_closed": 1169,
-  "bytes": 799547,
+  "rows": 3356,
+  "rows_closed": 1163,
+  "bytes": 799956,
   "coverage": {
-   "from": "2026-11-27T22:56:24",
-   "to": "2026-12-04T22:51:06"
+   "from": "2026-11-27T23:22:23",
+   "to": "2026-12-04T23:07:24"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
-  "max_row_ts": "2026-12-04T22:51:06",
+  "generated_iso": "2026-12-04T23:14:35Z",
+  "max_row_ts": "2026-12-04T23:07:24",
   "expected_cadence_minutes": 15,
   "update_cadence": "trailing 7 days, rewritten every refresh (full history: transfers_monthly)",
   "provenance": "refresh.py, from transfers/ + transfers_in/ priced at the day-pinned rate",
@@ -193,15 +193,15 @@
   "public": true,
   "kind": "derived",
   "row_schema": "exports/transfers-YYYY-MM.csv \u2014 same 13 columns as transfers_export.csv, one file per UTC month, rows sorted by (timestamp_utc, direction, tx_hash, log_index)",
-  "rows": 403329,
+  "rows": 403337,
   "rows_closed": 401144,
-  "bytes": 83977471,
+  "bytes": 83979315,
   "coverage": {
    "from": "2026-04-24T20:07:19",
-   "to": "2026-12-04T22:51:06"
+   "to": "2026-12-04T23:07:24"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
-  "max_row_ts": "2026-12-04T22:51:06",
+  "generated_iso": "2026-12-04T23:14:35Z",
+  "max_row_ts": "2026-12-04T23:07:24",
   "expected_cadence_minutes": 15,
   "update_cadence": "open month rewritten every refresh; closed months byte-stable",
   "provenance": "refresh.py, from transfers/ + transfers_in/ priced at the day-pinned rate \u2014 the full per-tx history",
@@ -223,7 +223,7 @@
    "from": "2026-04-24",
    "to": "2026-12-03"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
+  "generated_iso": "2026-12-04T23:14:35Z",
   "max_row_ts": "2026-12-03",
   "expected_cadence_minutes": 1440,
   "update_cadence": "one immutable entry per token per day",
@@ -247,7 +247,7 @@
    "from": "2026-01-30T12:44:05",
    "to": "2026-07-17T16:30:57"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
+  "generated_iso": "2026-12-04T23:14:35Z",
   "max_row_ts": "2026-07-17T16:30:57",
   "expected_cadence_minutes": null,
   "update_cadence": "static archive \u2014 frozen",
@@ -265,19 +265,19 @@
   "row_schema": "schema_version (5), scope, facts (incl. windows[].groups, float, creator_wallets, hourly[].g), infer, server, stripe_snap, insights, open_items, gaps, registry, sink, exec_summary",
   "rows": 1,
   "rows_closed": 1,
-  "bytes": 277069,
+  "bytes": 277036,
   "coverage": {
    "from": "2026-04-24",
-   "to": "2026-12-04T22:51:06"
+   "to": "2026-12-04T23:07:24"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
-  "max_row_ts": "2026-12-04T22:51:06",
+  "generated_iso": "2026-12-04T23:14:35Z",
+  "max_row_ts": "2026-12-04T23:07:24",
   "expected_cadence_minutes": 15,
   "update_cadence": "every refresh (~4x/hour)",
   "provenance": "refresh.py \u2014 the versioned contract; a strict subset of what full.html embeds",
   "not_included": "no per-wallet detector signals or monitoring-status counts (those stay in guard_private.json / alert_state.json), no cap figure, no paid-vs-free basis and no raw transfer rows",
   "live": true,
-  "source_generated_iso": "2026-12-04T22:54:25Z"
+  "source_generated_iso": "2026-12-04T23:09:08Z"
  },
  {
   "name": "stats_history",
@@ -287,15 +287,15 @@
   "public": true,
   "kind": "derived",
   "row_schema": "ts, recon, invoke, equip, growth, moca, creators, rate, balance, mente_balance, runway7, runway_adj (runway7/runway_adj = facts.float.days_7d_pace, total-outflow basis, since 2026-09-15)",
-  "rows": 5403,
+  "rows": 5404,
   "rows_closed": 5254,
-  "bytes": 1625820,
+  "bytes": 1626134,
   "coverage": {
    "from": "2026-07-13T00:00",
-   "to": "2026-12-04T22:54"
+   "to": "2026-12-04T23:09"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
-  "max_row_ts": "2026-12-04T22:54",
+  "generated_iso": "2026-12-04T23:14:35Z",
+  "max_row_ts": "2026-12-04T23:09",
   "expected_cadence_minutes": 15,
   "update_cadence": "one append per refresh (~4x/hour)",
   "provenance": "refresh.py append-only snapshot; git history of the hourly commits is the immutable trail",
@@ -10980,6 +10980,9 @@
    "pending_scans/6a78a94dd9f69450/66169087-66171086.json",
    "pending_scans/6a78a94dd9f69450/66171087-66173086.json",
    "pending_scans/6a78a94dd9f69450/66173087-66173674.json",
+   "pending_scans/6a78a94dd9f69450/66173675-66175674.json",
+   "pending_scans/6a78a94dd9f69450/66175675-66177674.json",
+   "pending_scans/6a78a94dd9f69450/66177675-66178233.json",
    "pending_scans/738232af044fbcbb.json",
    "pending_scans/738232af044fbcbb/52334222-52334283.json",
    "pending_scans/738232af044fbcbb/52334284-52334345.json",
@@ -22857,6 +22860,9 @@
    "pending_scans/738232af044fbcbb/66167757-66169756.json",
    "pending_scans/738232af044fbcbb/66169757-66171756.json",
    "pending_scans/738232af044fbcbb/66171757-66172345.json",
+   "pending_scans/738232af044fbcbb/66172346-66174345.json",
+   "pending_scans/738232af044fbcbb/66174346-66176345.json",
+   "pending_scans/738232af044fbcbb/66176346-66176754.json",
    "pending_scans/9e7542906d39ac6e.json",
    "pending_scans/9e7542906d39ac6e/52334190-52334251.json",
    "pending_scans/9e7542906d39ac6e/52334252-52334313.json",
@@ -38649,6 +38655,10 @@
    "pending_scans/9e7542906d39ac6e/66169583-66171582.json",
    "pending_scans/9e7542906d39ac6e/66171583-66172114.json",
    "pending_scans/9e7542906d39ac6e/66172115-66172154.json",
+   "pending_scans/9e7542906d39ac6e/66172155-66174154.json",
+   "pending_scans/9e7542906d39ac6e/66174155-66176154.json",
+   "pending_scans/9e7542906d39ac6e/66176155-66176501.json",
+   "pending_scans/9e7542906d39ac6e/66176502-66176550.json",
    "pending_scans/a04bb762b6108ede.json",
    "pending_scans/a04bb762b6108ede/52334294-52336293.json",
    "pending_scans/a04bb762b6108ede/52336294-52338293.json",
@@ -51502,6 +51512,9 @@
    "pending_scans/a04bb762b6108ede/66169121-66171120.json",
    "pending_scans/a04bb762b6108ede/66171121-66173120.json",
    "pending_scans/a04bb762b6108ede/66173121-66173704.json",
+   "pending_scans/a04bb762b6108ede/66173705-66175704.json",
+   "pending_scans/a04bb762b6108ede/66175705-66177704.json",
+   "pending_scans/a04bb762b6108ede/66177705-66178272.json",
    "pending_scans/ac51e8f25dc8059a.json",
    "pending_scans/ac51e8f25dc8059a/52277739-52277800.json",
    "pending_scans/ac51e8f25dc8059a/52277801-52277862.json",
@@ -65886,6 +65899,10 @@
    "pending_scans/ac51e8f25dc8059a/66169716-66171715.json",
    "pending_scans/ac51e8f25dc8059a/66171716-66172267.json",
    "pending_scans/ac51e8f25dc8059a/66172268-66172296.json",
+   "pending_scans/ac51e8f25dc8059a/66172297-66174296.json",
+   "pending_scans/ac51e8f25dc8059a/66174297-66176296.json",
+   "pending_scans/ac51e8f25dc8059a/66176297-66176664.json",
+   "pending_scans/ac51e8f25dc8059a/66176665-66176702.json",
    "pending_scans/ba6eba7fc4d22e3b.json",
    "pending_scans/ba6eba7fc4d22e3b/52334267-52336250.json",
    "pending_scans/ba6eba7fc4d22e3b/52336251-52337643.json",
@@ -77506,6 +77523,9 @@
    "pending_scans/ba6eba7fc4d22e3b/66169171-66171170.json",
    "pending_scans/ba6eba7fc4d22e3b/66171171-66173170.json",
    "pending_scans/ba6eba7fc4d22e3b/66173171-66173747.json",
+   "pending_scans/ba6eba7fc4d22e3b/66173748-66175747.json",
+   "pending_scans/ba6eba7fc4d22e3b/66175748-66177747.json",
+   "pending_scans/ba6eba7fc4d22e3b/66177748-66178331.json",
    "pending_scans/ec89b4c4fbb7be1c.json",
    "pending_scans/ec89b4c4fbb7be1c/52204141-52204202.json",
    "pending_scans/ec89b4c4fbb7be1c/52204203-52204264.json",
@@ -87042,20 +87062,23 @@
    "pending_scans/ec89b4c4fbb7be1c/66167171-66169170.json",
    "pending_scans/ec89b4c4fbb7be1c/66169171-66171170.json",
    "pending_scans/ec89b4c4fbb7be1c/66171171-66173170.json",
-   "pending_scans/ec89b4c4fbb7be1c/66173171-66173747.json"
+   "pending_scans/ec89b4c4fbb7be1c/66173171-66173747.json",
+   "pending_scans/ec89b4c4fbb7be1c/66173748-66175747.json",
+   "pending_scans/ec89b4c4fbb7be1c/66175748-66177747.json",
+   "pending_scans/ec89b4c4fbb7be1c/66177748-66178331.json"
   ],
   "public": true,
   "kind": "ledger",
   "row_schema": "unpromoted public transfer rows; manifest descriptor/start/through/hash/timestamp/target/complete/chunks",
-  "rows": 428003,
+  "rows": 428071,
   "rows_closed": 418097,
-  "bytes": 188887433,
+  "bytes": 188918567,
   "coverage": {
    "from": "2026-10-07T03:47:05",
-   "to": "2026-12-04T22:51:56"
+   "to": "2026-12-04T23:08:44"
   },
-  "generated_iso": "2026-12-04T22:59:11Z",
-  "max_row_ts": "2026-12-04T22:51:56",
+  "generated_iso": "2026-12-04T23:14:35Z",
+  "max_row_ts": "2026-12-04T23:08:44",
   "expected_cadence_minutes": 30,
   "update_cadence": "bounded existing refresh runs",
   "provenance": "finality-lagged public eth_getLogs; verified range and block anchor; atomic chunk/checkpoint staging",
