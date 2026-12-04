@@ -550,6 +550,12 @@ def xcheck_done(name, blk):
         STATE["xcheck"][name] = max(STATE["xcheck"].get(name) or 0, int(blk))
 
 _PUBLIC_SCANNER = None
+_TREASURY_OUT_PROOF = None
+
+def _remember_treasury_out(proof, rows):
+    global _TREASURY_OUT_PROOF
+    _TREASURY_OUT_PROOF = (proof, rows)
+
 _RPC_LAST_THROUGH = None
 _LAST_GOOD_SECTION_CLOCKS = {}
 
@@ -712,7 +718,8 @@ def rpc_transfer_fallback(wallet, direction, token_addrs, from_block, to_block=N
         final_target = min(head-30,to_block) if to_block is not None else head-30
         try:
             items = _PUBLIC_SCANNER.scan(wallet,direction,token_addrs,from_block,final_target+30,
-                                         chunk=LOGS_CHUNK[0])
+                                         chunk=LOGS_CHUNK[0],
+                                         completed_rows=_remember_treasury_out if wallet.lower()==WALLET.lower() and direction=="from" else None)
         except ScanInvalid:
             globals()["_RPC_SCAN_INVALID"] = True
             raise
@@ -2744,6 +2751,15 @@ data = {"schema_version": 5,
         "scope": scope, "facts": facts, "infer": infer, "server": server, "stripe_snap": stripe_snap,
         "insights": insights, "open_items": open_items, "gaps": gaps, "registry": registry, "sink": sink,
         "exec_summary": exec_summary}
+# Reconcile the producer's two outbound inventories and pin raw balances to
+# their common chain anchor. An absent observation is never carried forward.
+data["facts"]["token_flow_snapshot"] = None
+if not OFFLINE and data_complete and _TREASURY_OUT_PROOF:
+    import token_flow_snapshot
+    try:
+        data["facts"]["token_flow_snapshot"] = token_flow_snapshot.observe(*_TREASURY_OUT_PROOF, full, rpc)
+    except Exception as exc:
+        print("Block-pinned token flow observation unavailable:", type(exc).__name__)
 data['scope']['price_observations'] = _PRICE_OBSERVATIONS
 with open(os.path.join(HERE,'price_observations.json'),'w') as _price_file:
     json.dump(_PRICE_OBSERVATIONS,_price_file,separators=(',',':'),allow_nan=False)

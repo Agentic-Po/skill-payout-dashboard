@@ -291,7 +291,7 @@ class PublicScanner:
                 successes = 0
         return state
 
-    def scan(self, wallet, direction, tokens, start, head, chunk=2000):
+    def scan(self, wallet, direction, tokens, start, head, chunk=2000, completed_rows=None):
         chunk = min(chunk,2000)
         desc = descriptor(wallet, direction, tokens)
         sid = scan_id(desc)
@@ -356,6 +356,8 @@ class PublicScanner:
             completed = dict(state,complete=True)
             persist(completed)
             state = completed
+            if completed_rows is not None:
+                completed_rows(self.proof(state), state["rows"])
             return [r for r in state['rows'] if start <= r['block_number'] <= target]
         except BudgetExpired:
             raise ScanIncomplete('bounded scan incomplete; last good cache retained') from None
