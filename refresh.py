@@ -550,6 +550,8 @@ def xcheck_done(name, blk):
         STATE["xcheck"][name] = max(STATE["xcheck"].get(name) or 0, int(blk))
 
 _PUBLIC_SCANNER = None
+_TREASURY_OUT_PROOF = None
+
 _RPC_LAST_THROUGH = None
 _LAST_GOOD_SECTION_CLOCKS = {}
 
@@ -698,7 +700,7 @@ def _scan_rpc(method,params):
         return rpc(method,params)
 
 
-def rpc_transfer_fallback(wallet, direction, token_addrs, from_block, to_block=None, skip_keys=None):
+def rpc_transfer_fallback(wallet, direction, token_addrs, from_block, to_block=None, skip_keys=None, completed_rows=None):
     """Complete finalized leg only. Pending rows are banked separately."""
     global _PUBLIC_SCANNER, _RPC_LAST_THROUGH
     from public_scan import PublicScanner, descriptor, scan_id, BudgetExpired, ScanIncomplete, ScanInvalid
@@ -712,7 +714,8 @@ def rpc_transfer_fallback(wallet, direction, token_addrs, from_block, to_block=N
         final_target = min(head-30,to_block) if to_block is not None else head-30
         try:
             items = _PUBLIC_SCANNER.scan(wallet,direction,token_addrs,from_block,final_target+30,
-                                         chunk=LOGS_CHUNK[0])
+                                         chunk=LOGS_CHUNK[0],
+                                         completed_rows=completed_rows)
         except ScanInvalid:
             globals()["_RPC_SCAN_INVALID"] = True
             raise
@@ -726,12 +729,13 @@ def rpc_transfer_fallback(wallet, direction, token_addrs, from_block, to_block=N
 # Caches are monthly shard dirs of slimmed rows (see shards.py) so no file
 # can ever approach GitHub's 100 MB limit again.
 def refresh_cache(base_url, dir_path, pages=100, wallet=WALLET, token_addrs=None,
-                  from_block=0, to_block=None):
+                  from_block=0, to_block=None, completed_rows=None):
     """wallet/token_addrs/from_block/to_block parameterise the eth_getLogs legs
     so a SECOND wallet (the coupon distributor) reuses this pacing/retry/dedup
     path instead of forking it. from_block is the floor the log legs resume
     from when the cache has no block to resume from (a first backfill);
     to_block caps them below head. Defaults reproduce the treasury behaviour."""
+    capture = {"completed_rows": completed_rows} if completed_rows else {}
     token_addrs = token_addrs or [t["addr"] for t in TOKENS.values()]
     shards.migrate_legacy(dir_path)
     old = shards.load(dir_path)
@@ -761,7 +765,7 @@ def refresh_cache(base_url, dir_path, pages=100, wallet=WALLET, token_addrs=None
         try:
             direction = "to" if "filter=to" in base_url else "from"
             items = rpc_transfer_fallback(wallet, direction, token_addrs,
-                                          newest_blk, to_block, skip_keys=seen)
+                                          newest_blk, to_block, skip_keys=seen, **capture)
             finalized_through = _RPC_LAST_THROUGH
             overlapped = True
             print(f"fallback fetched {len(items)} logs for {dir_path} from block {newest_blk}")
@@ -794,7 +798,7 @@ def refresh_cache(base_url, dir_path, pages=100, wallet=WALLET, token_addrs=None
             _xhead = to_block
             _xstart = xcheck_from(_xname, max(newest_blk - XCHECK_WINDOW, from_block, 1))
             xcheck = rpc_transfer_fallback(wallet, direction, token_addrs,
-                                           _xstart, _xhead, skip_keys=got | seen)
+                                           _xstart, _xhead, skip_keys=got | seen, **capture)
             # skip_keys already dropped these; the filter stays as the invariant
             # (and keeps the leg correct if skip_keys is ever removed).
             extra = [i for i in xcheck if key(i) not in got and key(i) not in seen]
@@ -842,7 +846,11 @@ else:
     _treasury_old_out = shards.load(os.path.join(HERE,"transfers"))
     _treasury_old_in = shards.load(os.path.join(HERE,"transfers_in"))
     _treasury_old_xcheck = dict(STATE.get("xcheck",{}))
-    full, n_new, ok_out = refresh_cache(BASE, os.path.join(HERE, "transfers"))
+    def remember_outbound(proof, rows):
+        global _TREASURY_OUT_PROOF
+        _TREASURY_OUT_PROOF = (proof, rows)
+
+    full, n_new, ok_out = refresh_cache(BASE, os.path.join(HERE, "transfers"), completed_rows=remember_outbound)
     full_in, n_new_in, ok_in = refresh_cache(BASE.replace("filter=from", "filter=to"), os.path.join(HERE, "transfers_in"), pages=60)
     data_complete = ok_out and ok_in
     if data_complete:
@@ -2744,6 +2752,28 @@ data = {"schema_version": 5,
         "scope": scope, "facts": facts, "infer": infer, "server": server, "stripe_snap": stripe_snap,
         "insights": insights, "open_items": open_items, "gaps": gaps, "registry": registry, "sink": sink,
         "exec_summary": exec_summary}
+# Reconcile the producer's two outbound inventories and pin raw balances to
+# their common chain anchor. An absent observation is never carried forward.
+data["facts"]["token_flow_snapshot"] = None
+if not OFFLINE and data_complete and _TREASURY_OUT_PROOF:
+    import token_flow_snapshot
+    # Optional evidence must fit inside both the build's remaining network
+    # allowance and a small allowance of its own.
+    _prior_network_deadline = _NETWORK_DEADLINE
+    _flow_deadline = time.monotonic() + 25
+    _NETWORK_DEADLINE = min(_prior_network_deadline or _flow_deadline, _flow_deadline)
+    def snapshot_rpc(method, params):
+        # Request strict JSON-RPC envelope checking; observe validates the
+        # per-method block header, chain identifier or fixed-width balance.
+        return rpc(method, params, tries=1, validate_result=lambda call, value: value is not None)
+
+    try:
+        data["facts"]["token_flow_snapshot"] = token_flow_snapshot.observe(*_TREASURY_OUT_PROOF, full, snapshot_rpc)
+    except Exception as exc:
+        print("Block-pinned token flow observation unavailable:", type(exc).__name__)
+    finally:
+        _NETWORK_DEADLINE = _prior_network_deadline
+        _TREASURY_OUT_PROOF = None
 data['scope']['price_observations'] = _PRICE_OBSERVATIONS
 with open(os.path.join(HERE,'price_observations.json'),'w') as _price_file:
     json.dump(_PRICE_OBSERVATIONS,_price_file,separators=(',',':'),allow_nan=False)

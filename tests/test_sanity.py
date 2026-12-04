@@ -280,9 +280,16 @@ def main():
              "grp": "credit_grants"}] * 3 + \
            [{"ts": "2026-09-19T10:00:00", "tok": "MOCA", "val": 1.0, "usd": 3.0, "to": "0x" + "b" * 40,
              "grp": "credit_grants"}]
-    rep, series = sanity.anomaly_pass(rows, gen)
+    # These synthetic grants exercise a fixed two-day series. The live
+    # dashboard clock above belongs to the real-tree checks (a)–(d).
+    fixture_as_of = datetime(2026, 9, 20, 12)
+    rep, series = sanity.anomaly_pass(rows, fixture_as_of)
     assert rep["repeat_wallets"] == 1 and rep["buckets"]["2-5"]["wallets"] == 1 and rep["heaviest_grants"] == 3
-    assert rep["repeat_share_pct"] == 75.0 and len(series) == 2 and series[-1]["wallets"] == 1
+    assert rep["repeat_share_pct"] == 75.0
+    assert [(day["d"], day["wallets"], day["n"]) for day in series] == [
+        ("2026-09-19", 1, 1), ("2026-09-20", 1, 3)]
+    _, expired = sanity.anomaly_pass(rows, fixture_as_of + timedelta(days=61))
+    assert expired == [], "daily series retained grants older than its 60-day window"
     for k in ("repeat_grants", "daily_grant_wallets", "heaviest_grants"):
         assert k in check_publish.ORACLE_KEYS, f"{k} not on the structural denied list"
         assert any(k in pat for pat in check_publish.DENIED), f"{k} not on the text denied list"
