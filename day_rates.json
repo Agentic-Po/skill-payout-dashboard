@@ -1044,13 +1044,13 @@
 }
 },
 "xcheck": {
-"transfers": 67787568,
-"transfers_in": 67787723,
-"cognition_in": 67787782,
-"coupon_out": 67789400,
-"coupon_in": 67789400,
-"sink_to": 67789296,
-"sink_from": 67789337,
+"transfers": 67792931,
+"transfers_in": 67793060,
+"cognition_in": 67793099,
+"coupon_out": 67794511,
+"coupon_in": 67794511,
+"sink_to": 67794441,
+"sink_from": 67794468,
 "sink_xc_to": 52239699,
 "sink_xc_from": 52239701
 },
