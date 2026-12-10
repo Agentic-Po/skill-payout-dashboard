@@ -380,18 +380,22 @@ def stage():
     tracked = _git("ls-files")
     untracked = _git("ls-files", "--others", "--exclude-standard")
     extra = _expand(_catalog_paths())
-    files, unlisted = list(tracked), []
+    extra_files = set(extra)
+    files, unlisted = dict.fromkeys(tracked), []
     for rel in untracked:
-        (files if _allowed(rel, extra) else unlisted).append(rel)
+        if _allowed(rel, extra_files):
+            files[rel] = None
+        else:
+            unlisted.append(rel)
     # New monthly shards are picked up because the catalog's directory entries
     # are expanded to real filenames above — as FILES, one per line.
     for p in extra:
         if p not in files and os.path.exists(os.path.join(HERE, p)):
-            files.append(p)
+            files[p] = None
     for rel in sorted(unlisted):
         print(f"WARNING: {rel} is neither ignored nor in the publish allowlist "
               f"— not staged. Add it to PUBLISH_EXTRA or .gitignore.", file=sys.stderr)
-    print("\n".join(dict.fromkeys(files)))
+    print("\n".join(files))
     return 0
 
 
@@ -459,6 +463,7 @@ def scan():
             for filename in files:
                 if filename.endswith(".json"):
                     pending.append(os.path.relpath(os.path.join(base,filename),HERE))
+    pending_paths = set(pending)
     for rel in DENIED_TARGETS + monthly + pending:
         p = os.path.join(HERE, rel)
         if not os.path.exists(p):
@@ -474,7 +479,7 @@ def scan():
         # export and the rendered pages, where a plain address is fine but a
         # detector verdict next to one is not.
         bad += _status_adjacent(rel, text)
-        if rel in pending:
+        if rel in pending_paths:
             try:
                 parsed = json.loads(text)
                 bad += _oracle_keys(parsed)
