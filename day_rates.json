@@ -239,8 +239,8 @@
 }
 },
 "last_accepted_rate": {
-"MOCA": 0.004571,
-"MENTE": 0.01589
+"MOCA": 0.004593,
+"MENTE": 0.01591
 },
 "recon": {
 "MOCA": -16161.7,
@@ -252,7 +252,7 @@
 "open_day_rate": {
 "MOCA": {
 "d": "2026-12-11",
-"rate": 0.00456697
+"rate": 0.00456574
 }
 },
 "market_rates": {
@@ -1059,19 +1059,40 @@
 }
 },
 "xcheck": {
-"transfers": 68796020,
-"transfers_in": 68796157,
-"cognition_in": 68796202,
-"coupon_out": 68797320,
-"coupon_in": 68797320,
-"sink_to": 68797244,
-"sink_from": 68797273,
+"transfers": 68804561,
+"transfers_in": 68804691,
+"cognition_in": 68804742,
+"coupon_out": 68806111,
+"coupon_in": 68806111,
+"sink_to": 68806041,
+"sink_from": 68806068,
 "sink_xc_to": 52239699,
 "sink_xc_from": 52239701
 },
 "sink": {
 "rows": {
 "to": [
+{
+"ts": "2026-12-11T01:00:36",
+"val": 70292.8,
+"col": true,
+"blk": 68802303,
+"k": "0x6618755f0fb3056d1df52985b00326d055d6eb4c40958763f72d96f032b7a0b5:92"
+},
+{
+"ts": "2026-12-11T01:00:26",
+"val": 2492.0,
+"col": true,
+"blk": 68802252,
+"k": "0x237d420d635894376f14a7a0245abe415ac31cf84c8e7115948f64faeb6b6554:209"
+},
+{
+"ts": "2026-12-11T01:00:15",
+"val": 117.2,
+"col": true,
+"blk": 68802201,
+"k": "0xd600da52263cdf09f2614684719fdfb6609d2ddf20dac2a9eed1495bb458e209:21"
+},
 {
 "ts": "2026-12-10T01:00:33",
 "val": 41743.2,
@@ -3915,13 +3936,13 @@
 "market_open": {
 "MENTE": {
 "d": "2026-12-11",
-"close": 0.01586516,
-"fetched": "2026-12-11T00:08:43Z"
+"close": 0.01594328,
+"fetched": "2026-12-11T01:08:47Z"
 },
 "MOCA": {
 "d": "2026-12-11",
-"close": 0.00456697,
-"fetched": "2026-12-11T00:08:44Z"
+"close": 0.00456574,
+"fetched": "2026-12-11T01:08:48Z"
 }
 },
 "market_rates_note": {
