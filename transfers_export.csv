@@ -1,5 +1,4 @@
 timestamp_utc,direction,token,amount,rate_usd,rate_source,usd,size_band,counterparty,tx_hash,log_index,class_coarse,class_fine
-2026-12-05T22:24:24,OUT,MOCA,1166.022024,0.00425875,day-market,4.9658,≈ $5,0x5328e2ff8a5fc8090e059643c9e82cea12198794,0x280db707264159b620e00c2103764e221f59202da67893c0ea8c6da1fb25056a,10,growth,$5 amount (first-Mind grant or referral unverified)
 2026-12-05T23:05:35,OUT,MOCA,1170.508860,0.00425875,day-market,4.9849,≈ $5,0x9c29d6e1c05b11624596add99e602c9e0b6edb85,0x891ec63c3d067e54847a44dda7edaa3674c85d99e2e32f3dc4be8f868f99fd89,64,growth,$5 amount (first-Mind grant or referral unverified)
 2026-12-05T23:20:35,OUT,MOCA,1171.635808,0.00425875,day-market,4.9897,≈ $5,0x9af9e5b26c833c2ed30e2a002e72c78eb8ba7350,0xfff9b1b126fe762735d6c22c4844f1eb5af887a4168884a1f8bbddc46ba84a56,73,growth,$5 amount (first-Mind grant or referral unverified)
 2026-12-05T23:21:24,OUT,MOCA,1171.635808,0.00425875,day-market,4.9897,≈ $5,0x23a9fbfcce1b52b60a8dce5ddb39745cacf9a047,0x14d2c1a708d7d4d8783bb0d8af3d09685a5d28d8027211997d9aa91a50baa4f1,33,growth,$5 amount (first-Mind grant or referral unverified)
